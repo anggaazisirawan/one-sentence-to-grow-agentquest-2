@@ -43,6 +43,13 @@ def main() -> None:
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(text)
 
+    # Verify the file on disk is byte-exact: the same sentence, no
+    # trailing newline and no newline translation.
+    with open(output_path, "rb") as f:
+        written = f.read()
+    if written != text.encode("utf-8"):
+        raise ValueError("output file does not match the sentence exactly")
+
     print(f"wrote {output_path} ({len(text)} chars)")
 
 
